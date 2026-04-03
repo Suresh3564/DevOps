@@ -374,9 +374,7 @@ Docker volumes are a **core concept in DevOps** used to ensure data durability, 
 
 
 
-
-
-                                                Interview point of view
+Interview point of view
 
 🎯 1. Short Answer (Use This First)
 
@@ -467,4 +465,4 @@ If you show your GitHub repo (what you created):
 
 💥 This gives you real experience feel even as fresher/2yr
 
----
+
