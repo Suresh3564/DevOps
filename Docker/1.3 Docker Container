@@ -1,0 +1,318 @@
+# 🚀 Docker Containers 
+
+# 🧠 1. What is a Docker Container?
+
+A Docker container is a **running instance of a Docker image**.
+
+---
+
+## 🔹 Easy Understanding
+
+* Image = Blueprint (like class)
+* Container = Running object (like instance)
+
+👉 Example:
+
+* Image → nginx
+* Container → nginx-web-container
+
+---
+
+# 🧠 2. Before Creating Container
+
+👉 Image must exist
+
+```bash
+docker image ls
+```
+
+---
+
+## 🔹 If image not present
+
+```bash
+docker pull nginx
+```
+
+👉 Downloads image from registry
+
+---
+
+# ⚙️ 3. Basic Container Creation
+
+## 🔹 Command
+
+```bash
+docker run nginx
+```
+
+---
+
+## 🔹 What Happens Internally?
+
+* Docker checks image locally
+* If not present → pulls from registry
+* Creates container
+* Assigns:
+
+  * File system
+  * Network (bridge)
+  * IP address
+* Starts container
+
+---
+
+# 🧩 4. Real Command (Nginx)
+
+```bash
+docker run -it -d --name nginx-web-container nginx
+```
+
+---
+
+## 🔹 Explanation
+
+| Option | Meaning        |
+| ------ | -------------- |
+| -i     | Interactive    |
+| -t     | Terminal       |
+| -d     | Detached mode  |
+| --name | Container name |
+| nginx  | Image          |
+
+---
+
+# 🌐 5. Container with Port Mapping
+
+```bash
+docker run -d --name nginx-web -p 8800:80 nginx
+```
+
+---
+
+## 🔹 Meaning
+
+* Host Port → 8800
+* Container Port → 80
+
+👉 Access:
+
+```
+http://localhost:8800
+```
+
+---
+
+## 🔹 Why Needed?
+
+Containers are isolated → need port mapping for external access
+
+---
+
+# 🧠 6. Containers with Different Images
+
+## 🔹 Ubuntu Container
+
+```bash
+docker run -it ubuntu bash
+```
+
+✔ Opens shell inside container
+
+---
+
+## 🔹 CentOS Container
+
+```bash
+docker run -it -d --name centos-container centos:7 /bin/bash
+```
+
+---
+
+## 🔹 Apache Container
+
+```bash
+docker run -d --name httpd-web -p 9000:80 httpd
+```
+
+---
+
+# 🔍 7. Check Running Containers
+
+```bash
+docker ps
+```
+
+---
+
+## 🔹 Shows
+
+* Container ID
+* Image
+* Status
+* Ports
+
+---
+
+# 🔍 8. Inspect Container
+
+```bash
+docker inspect nginx-web-container
+```
+
+---
+
+## 🔹 Shows
+
+* IP address
+* Network
+* Storage
+* Configuration
+
+---
+
+# 🌐 9. Container Networking (Theory)
+
+* Connected to bridge network
+* Gets IP like:
+
+```bash
+172.17.0.x
+```
+
+---
+
+## 🔹 Example
+
+* IP: 172.17.0.3
+* Gateway: 172.17.0.1
+
+---
+
+# 🧠 10. Container Lifecycle
+
+## 🔹 States
+
+* Created
+* Running
+* Stopped
+* Deleted
+
+---
+
+## 🔹 Commands
+
+```bash
+docker start <container>
+docker stop <container>
+docker restart <container>
+docker rm <container>
+```
+
+---
+
+# 🧩 11. Enter Container
+
+```bash
+docker exec -it nginx-web-container bash
+```
+
+---
+
+## 🔹 Use Cases
+
+* Install packages
+* Modify files
+* Debug issues
+
+---
+
+# 🛠️ 12. Real-Time Example
+
+## Scenario
+
+* Run nginx container
+* Enter container
+* Modify website
+
+```bash
+cd /usr/share/nginx/html
+vi index.html
+```
+
+👉 Changes reflect in browser
+
+---
+
+# ⚠️ 13. Common Errors & Fix
+
+## ❌ Port already used
+
+Error:
+
+```
+port is already allocated
+```
+
+✔ Fix:
+
+```bash
+docker run -p 9000:80 nginx
+```
+
+---
+
+## ❌ Image not found
+
+✔ Fix:
+
+```bash
+docker pull nginx
+```
+
+---
+
+## ❌ Container exits immediately
+
+✔ Reason:
+
+* No foreground process
+
+✔ Fix:
+
+```bash
+docker run -it ubuntu bash
+```
+
+---
+
+# 🎯 14. Interview Answer
+
+👉 If asked: “How do you create a Docker container?”
+
+A Docker container is created using the docker run command. Docker checks if the image exists locally; if not, it pulls it from the registry. Then it creates and starts the container by assigning networking and storage. We can customize it using options like name, port mapping, and interactive mode.
+
+Example:
+
+```bash
+docker run -d --name nginx-container -p 8080:80 nginx
+```
+
+---
+
+# 🧾 Final Summary
+
+✔ Container = Running instance of image
+✔ Created using docker run
+✔ Supports port mapping
+✔ Connected to networks
+✔ Can be accessed and modified
+✔ Lightweight and fast
+
+---
+
+# 🚀 Conclusion
+
+Docker containers provide a lightweight and efficient way to run applications consistently across environments.
+
+---
