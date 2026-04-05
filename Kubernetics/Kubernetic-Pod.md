@@ -74,20 +74,7 @@ containers:
    vi my-pod.yaml
    ```
    ```
-   apiVersion: v1        # Kubernetes API version
-kind: Pod             # Resource type
-metadata:             # Pod information
-  name: mypod
-  labels:
-    app: web
 
-spec:                 # Pod specification (main section)
-  containers:
-  - name: nginx-container
-    image: nginx
-    ports:
-    - containerPort: 80
-   ```
 
 
 2. Apply it:
