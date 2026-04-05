@@ -1,69 +1,100 @@
 # Kubernetes Installation Guide (Step-by-Step)
 
 ## 0) Set the static ip each ubuntu virtual machin
+---
 
-Mastrenode ubuntu VM
-===================
+# ⚙️ 1. Master Node Configuration
+
+Edit netplan file:
+
+```bash id="m1"
 vi /etc/netplan/50-cloud-init.yaml
+```
 
+Paste:
+
+```yaml id="m2"
 network:
   version: 2
   ethernets:
     ens33:
       dhcp4: false
       addresses:
-      - 192.168.220.128/24
+        - 192.168.220.128/24
       nameservers:
         addresses: [8.8.8.8]
-        search: []
       routes:
-      -   to: default
+        - to: default
           via: 192.168.220.2
-		  
+```
+
+Apply configuration:
+
+```bash id="m3"
+netplan apply
 systemctl restart systemd-networkd
 ```
 
-Workernode1 VM
-===================
-vi /etc/netplan/50-cloud-init.yaml
+---
 
+# ⚙️ 2. Worker Node 1 Configuration
+
+```bash id="w1"
+vi /etc/netplan/50-cloud-init.yaml
+```
+
+```yaml id="w2"
 network:
   version: 2
   ethernets:
     ens33:
       dhcp4: false
       addresses:
-      - 192.168.220.129/24
+        - 192.168.220.129/24
       nameservers:
         addresses: [8.8.8.8]
-        search: []
       routes:
-      -   to: default
+        - to: default
           via: 192.168.220.2
-		  
+```
+
+Apply:
+
+```bash id="w3"
+netplan apply
 systemctl restart systemd-networkd
+```
 
+---
 
+# ⚙️ 3. Worker Node 2 Configuration
 
-Workernode2 vm
-=====================
+```bash id="w4"
 vi /etc/netplan/50-cloud-init.yaml
+```
 
+```yaml id="w5"
 network:
   version: 2
   ethernets:
     ens33:
       dhcp4: false
       addresses:
-      - 192.168.220.130/24
+        - 192.168.220.130/24
       nameservers:
         addresses: [8.8.8.8]
-        search: []
       routes:
-      -   to: default
+        - to: default
           via: 192.168.220.2
-		  
+```
+
+Apply:
+
+```bash id="w6"
+netplan apply
 systemctl restart systemd-networkd
+```
+
 
 ---
 
