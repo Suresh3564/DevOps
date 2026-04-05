@@ -1,10 +1,69 @@
 # Kubernetes Installation Guide (Step-by-Step)
 
-## 0) Set Timezone
+## 0) Set the static ip each ubuntu virtual machin
 
-```bash
-timedatectl set-timezone Asia/Kolkata
+Mastrenode ubuntu VM
+===================
+vi /etc/netplan/50-cloud-init.yaml
+
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+      - 192.168.220.128/24
+      nameservers:
+        addresses: [8.8.8.8]
+        search: []
+      routes:
+      -   to: default
+          via: 192.168.220.2
+		  
+systemctl restart systemd-networkd
 ```
+
+Workernode1 VM
+===================
+vi /etc/netplan/50-cloud-init.yaml
+
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+      - 192.168.220.129/24
+      nameservers:
+        addresses: [8.8.8.8]
+        search: []
+      routes:
+      -   to: default
+          via: 192.168.220.2
+		  
+systemctl restart systemd-networkd
+
+
+
+Workernode2 vm
+=====================
+vi /etc/netplan/50-cloud-init.yaml
+
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+      - 192.168.220.130/24
+      nameservers:
+        addresses: [8.8.8.8]
+        search: []
+      routes:
+      -   to: default
+          via: 192.168.220.2
+		  
+systemctl restart systemd-networkd
 
 ---
 
