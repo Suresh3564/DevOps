@@ -1,6 +1,6 @@
 # Kubernetes Installation Guide (Step-by-Step)
 
-## 0) Set the static ip each ubuntu virtual machin
+## 0) Set the static ip each ubuntu virtual machien
 ---
 
 # ⚙️ 1. Master Node Configuration
