@@ -308,6 +308,12 @@ kubectl get pods -n kube-system
 source <(kubectl completion bash)
 ```
 
+##Check each cluster are running
+
+```bash
+kubectl get nodes
+```
+
 ---
 
 # End of Document
